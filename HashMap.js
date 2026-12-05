@@ -240,25 +240,46 @@ function createHashMap(loadFactor = 0.75, capacity = 16) {
     return node;
   }
 
+  function insertEntrie(key, value) {
+    const hashKey = hash(key);
+
+    if (buckets[hashKey] === undefined) {
+      const list = createLinkedList();
+      list.append([key, value]);
+      buckets[hashKey] = list;
+      size++;
+    } else {
+      const node = lookForKey(buckets[hashKey], key);
+
+      if (node === undefined) {
+        buckets[hashKey].append([key, value]);
+        size++;
+      } else {
+        node.value = [key, value];
+      }
+    }
+  }
+
+  function reinsertBuckets() {
+    size = 0;
+    const hashMapEntries = hashMap.entries();
+    const newCapacity = 2 * capacity;
+    const newBuckets = new Array(newCapacity);
+    capacity = newCapacity;
+    buckets = newBuckets;
+    hashMapEntries.forEach(([key, value]) => {
+      insertEntrie(key, value);
+    });
+  }
+
   const hashMap = {
     set(key, value) {
-      const hashKey = hash(key);
-
-      if (buckets[hashKey] === undefined) {
-        const list = createLinkedList();
-        list.append([key, value]);
-        buckets[hashKey] = list;
-      } else {
-        const node = lookForKey(buckets[hashKey], key);
-
-        if (node === undefined) {
-          buckets[hashKey].append([key, value]);
-        } else {
-          node.value = [key, value];
-        }
-      }
+      insertEntrie(key, value);
 
       // if the hash map exceeds the load factor (for later):
+      if (size / capacity > loadFactor) {
+        reinsertBuckets();
+      }
     },
 
     get(key) {
@@ -306,29 +327,27 @@ function createHashMap(loadFactor = 0.75, capacity = 16) {
           while (currentNode !== null) {
             valuesList.push(currentNode.value[1]);
             currentNode = currentNode.nextNode;
-          };
+          }
         }
-      })
+      });
 
-      return valuesList
+      return valuesList;
     },
 
     entries() {
-      let keyValue = [];
-
-      if (buckets.every((bucket) => bucket === undefined)) return []
+      const entries = [];
 
       buckets.forEach((list) => {
         if (list !== undefined) {
           let currentNode = list.head;
           while (currentNode !== null) {
-            keyValue.push(currentNode.value);
+            entries.push(currentNode.value);
             currentNode = currentNode.nextNode;
           }
         }
-      })
+      });
 
-      return keyValue;
+      return entries;
     },
   };
 

@@ -221,6 +221,44 @@ describe("The entries method works", () => {
     hashMap.set("B", "C");
     hashMap.set("C", "D");
 
-    expect(hashMap.entries()).toEqual([["A", "B"], ["B", "C"], ["C", "D"]]);
-  })
+    expect(hashMap.entries()).toEqual([
+      ["A", "B"],
+      ["B", "C"],
+      ["C", "D"],
+    ]);
+  });
+});
+
+describe.skip("Passing the load factor duplicate the capacity", () => {
+  let hashMap;
+  let logSpy
+
+  beforeEach(() => {
+    hashMap = createHashMap();
+    logSpy = jest.spyOn(console, "log").mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    logSpy.mockRestore();
+  });
+
+  test("The title is self-describing", () => {
+    hashMap.set("apple", "red");
+    hashMap.set("banana", "yellow");
+    hashMap.set("carrot", "orange");
+    hashMap.set("dog", "brown");
+    hashMap.set("elephant", "gray");
+    hashMap.set("frog", "green");
+    hashMap.set("grape", "purple");
+    hashMap.set("hat", "black");
+    hashMap.set("ice cream", "white");
+    hashMap.set("jacket", "blue");
+    hashMap.set("kite", "pink");
+    hashMap.set("lion", "golden");
+    expect(logSpy).not.toHaveBeenCalled();
+    hashMap.set("a", "b");
+    expect(logSpy).toHaveBeenCalledTimes(2);
+    expect(logSpy).toHaveBeenCalledWith(16, 16);
+    expect(logSpy).toHaveBeenCalledWith(32, 32);
+  });
 });
