@@ -265,11 +265,13 @@ function createHashMap(loadFactor = 0.75, capacity = 16) {
     const hashMapEntries = hashMap.entries();
     const newCapacity = 2 * capacity;
     const newBuckets = new Array(newCapacity);
+    // console.log(buckets.length, capacity);
     capacity = newCapacity;
     buckets = newBuckets;
     hashMapEntries.forEach(([key, value]) => {
       insertEntrie(key, value);
     });
+    // console.log(buckets.length, capacity);
   }
 
   const hashMap = {
@@ -300,6 +302,7 @@ function createHashMap(loadFactor = 0.75, capacity = 16) {
       const hashKey = hash(key);
       const index = buckets[hashKey].findIndex(node.value);
       buckets[hashKey].removeAt(index);
+      size--;
 
       return true;
     },
@@ -316,6 +319,7 @@ function createHashMap(loadFactor = 0.75, capacity = 16) {
 
     clear() {
       buckets = new Array(capacity);
+      size = 0;
     },
 
     values() {
