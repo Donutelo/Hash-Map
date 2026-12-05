@@ -183,6 +183,28 @@ describe("The clear method works", () => {
   });
 });
 
+describe("The keys method works", () => {
+  let hashMap;
+
+  beforeEach(() => {
+    hashMap = createHashMap();
+  });
+
+  test("If there is only one key, the said key is returned in a list", () => {
+    hashMap.set("A", "ABC");
+    expect(hashMap.values()).toEqual(["A"]);
+  });
+
+  test("If there is multiples keys, the keys are in the list as well", () => {
+    hashMap.set("A", "B");
+    hashMap.set("B", "C");
+    hashMap.set("C", "D");
+    hashMap.set("D", "E");
+    hashMap.set("E", "F");
+    expect(hashMap.values()).toEqual(["A", "B", "C", "D", "E"]);
+  });
+});
+
 describe("The values method works", () => {
   let hashMap;
 

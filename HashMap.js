@@ -322,6 +322,22 @@ function createHashMap(loadFactor = 0.75, capacity = 16) {
       size = 0;
     },
 
+    keys() {
+      let keysList = [];
+
+      buckets.forEach((list) => {
+        if (list !== undefined) {
+          let currentNode = list.head;
+          while (currentNode !== null) {
+            keysList.push(currentNode.value[0]);
+            currentNode = currentNode.nextNode;
+          }
+        }
+      });
+
+      return keysList;
+    },
+
     values() {
       let valuesList = [];
 
