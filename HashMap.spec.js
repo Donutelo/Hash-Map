@@ -192,7 +192,7 @@ describe("The keys method works", () => {
 
   test("If there is only one key, the said key is returned in a list", () => {
     hashMap.set("A", "ABC");
-    expect(hashMap.values()).toEqual(["A"]);
+    expect(hashMap.keys()).toEqual(["A"]);
   });
 
   test("If there is multiples keys, the keys are in the list as well", () => {
@@ -201,7 +201,7 @@ describe("The keys method works", () => {
     hashMap.set("C", "D");
     hashMap.set("D", "E");
     hashMap.set("E", "F");
-    expect(hashMap.values()).toEqual(["A", "B", "C", "D", "E"]);
+    expect(hashMap.keys()).toEqual(["A", "B", "C", "D", "E"]);
   });
 });
 
